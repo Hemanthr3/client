@@ -1,21 +1,29 @@
-import { Button } from "@/components/ui/button"
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { AdminLayout } from '@/components/layout/AdminLayout';
+import ProductList from '@/pages/products/ProductList';
+import OrderList from '@/pages/orders/OrderList';
+import CreateOrderPage from '@/pages/orders/CreateOrderPage';
+import CustomerList from '@/pages/customers/CustomerList';
+
+const queryClient = new QueryClient();
 
 export function App() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
-    </div>
-  )
+    <QueryClientProvider client={queryClient}>
+      <Router>
+        <Routes>
+          <Route path="/" element={<AdminLayout />}>
+            <Route index element={<Navigate to="/orders" replace />} />
+            <Route path="products" element={<ProductList />} />
+            <Route path="orders" element={<OrderList />} />
+            <Route path="orders/create" element={<CreateOrderPage />} />
+            <Route path="customers" element={<CustomerList />} />
+          </Route>
+        </Routes>
+      </Router>
+    </QueryClientProvider>
+  );
 }
 
-export default App
+export default App;
